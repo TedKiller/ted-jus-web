@@ -1,0 +1,35 @@
+# Dependências
+node_modules/
+
+# Builds e instaladores
+dist/
+dist-electron/
+release/
+out/
+*.exe
+*.dmg
+*.AppImage
+*.blockmap
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Bancos locais, logs e caches
+*.sqlite
+*.sqlite3
+*.db
+*.log
+npm-debug.log*
+.vite/
+coverage/
+
+# Sistema operacional / IDEs
+.DS_Store
+Thumbs.db

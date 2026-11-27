@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0a0b0d;
+  --bg-surface: #121418;
+  --bg-elevated: #171a20;
+  --border-subtle: #22262e;
+  --accent-cyan: #00e5ff;
+  --accent-lime: #d4ff00;
+  --accent-gold: #f5a623;
+  --text-primary: #e6edf3;
+  --text-muted: #8b949e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0b0d;
+  color: #e6edf3;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.romer-card {
+  background-color: #121418;
+  border: 1px solid #22262e;
+}
+
+.romer-card-glow-cyan {
+  background-color: #121418;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.06);
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0b0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22262e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363c48;
+}
+
+/* Markdown Forensic Document Styling */
+.legal-prose h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f3f4f6;
+  border-bottom: 1px solid #22262e;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.legal-prose h2 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #00e5ff;
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.legal-prose h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d4ff00;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.legal-prose p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #d1d5db;
+  margin-bottom: 0.75rem;
+}
+
+.legal-prose blockquote {
+  border-left: 2px solid #00e5ff;
+  background: rgba(0, 229, 255, 0.05);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 6px 6px 0;
+  margin: 0.8rem 0;
+  color: #cbd5e1;
+  font-size: 0.84rem;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  padding-left: 1.3rem;
+  margin-bottom: 0.75rem;
+  color: #d1d5db;
+  font-size: 0.875rem;
+}
+
+.legal-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.legal-prose code {
+  background: #1b1f27;
+  color: #d4ff00;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}

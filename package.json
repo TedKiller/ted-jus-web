@@ -1,0 +1,53 @@
+{
+  "name": "ted-jus",
+  "version": "1.0.0",
+  "description": "Ted JUS — Desktop Jurídico Multiagentes com 158 Skills, 10 Subagentes, OCR, Jurisprudência em Tempo Real e Multi-LLM",
+  "author": "Jheison Douglas Souto",
+  "license": "MIT",
+  "main": "dist-electron/electron/main/index.js",
+  "scripts": {
+    "bundle:catalog": "python scripts/bundle-catalog.py",
+    "dev:vite": "vite --port 5173",
+    "dev:electron": "node scripts/build-electron.mjs && wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "dev": "npm run bundle:catalog && concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run bundle:catalog && npm run build:renderer && npm run build:electron",
+    "dist:win": "npm run build && electron-builder --win nsis portable -c.electronDist=node_modules/electron/dist",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "dist:linux": "npm run build && electron-builder --linux AppImage",
+    "dist:dir": "npm run build && electron-builder --dir"
+  },
+  "dependencies": {
+    "docx": "^9.5.1",
+    "dompurify": "^3.2.4",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.475.0",
+    "mammoth": "^1.9.0",
+    "marked": "^15.0.7",
+    "pdfjs-dist": "^4.10.38",
+    "pptxgenjs": "^3.12.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sql.js": "^1.13.0",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.1",
+    "vitest": "^3.0.8",
+    "wait-on": "^8.0.3"
+  }
+}

@@ -1,0 +1,51 @@
+appId: com.tedjus.ide
+productName: Ted JUS
+copyright: Copyright © 2026 Jheison Douglas Souto — Ted JUS
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+extraResources:
+  - from: resources/legal-catalog
+    to: legal-catalog
+    filter:
+      - "**/*"
+  - from: resources/ocr
+    to: ocr
+    filter:
+      - "**/*"
+  - from: node_modules/sql.js/dist/sql-wasm.wasm
+    to: sql-wasm.wasm
+asar: true
+win:
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Ted JUS
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  target:
+    - dmg
+linux:
+  icon: build/icon.png
+  category: Office
+  target:
+    - AppImage
+    - deb
